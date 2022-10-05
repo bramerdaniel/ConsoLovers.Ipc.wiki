@@ -31,41 +31,33 @@ internal class CounterClient : ConfigurableClient<MyCounterService.MyCounterServ
 
 ### 3. Create the client factory
 
+On the client side you need to create a client factory for your server, 
+that is able to create the service clients you want to use.
+
 ```C#
    public static async Task Main()
    {
+      var serverProcess = Process.GetProcessesByName("Server").FirstOrDefault();
+
       var clientFactory = IpcClient.CreateClientFactory()
-         .ForProcess(Process.GetProcessesByName("Server"))
+         .ForProcess(serverProcess)
          .AddService(x => x.AddSingleton<CounterClient>())
          .Build();
-      
-      var client = clientFactory.CreateClient<CounterClient>();
    }
 ```
 
-
-On the client side you need to create a client factory, 
-that is able to create the service clients you want to use.
-```C#
-    var serverProcess = Process.GetProcessesByName("Server").FirstOrDefault();
-    
-    var clientFactory = IpcClient.CreateClientFactory()
-         .ForProcess(process)
-         .AddProcessMonitoringClients()
-         .Build();
-```
-
-Once created, the factory can create the required clients,
-that will give you the information provided by the server.
+### 4. Create a client and use it
 
 ```C#
-      var progressClient = clientFactory.CreateProgressClient();
-      progressClient.ProgressChanged += (_, e) => Console.WriteLine("{0}% {1}", e.Percentage, e.Message);
+      var client = clientFactory.CreateClient<CounterClient>(); // Create your client 
+      await client.WaitForServerAsync(CancellationToken.None);  // Wait for the server to be available
 
-      var resultClient = clientFactory.CreateResultClient();
-      var result = await resultClient.WaitForResultAsync();
-      Console.WriteLine("ExitCode={0}, Message={1}", result.Message, result.ExitCode);
-
-      foreach (var keyPair in result.Data)
-         Console.WriteLine("{0} {1}", keyPair.Key, keyPair.Value);
+      for (int i = 0; i < 20; i++)
+      {
+         var value = client.Count();
+         Console.WriteLine($"Value = {value}");
+      }
 ```
+
+
+

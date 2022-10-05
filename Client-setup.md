@@ -1,5 +1,22 @@
+## How to setup the client side
+
 On the client side you need to create a client factory, 
 that is able to create the service clients you want to use.
+
+### 1. Add the package reference
+
+Make sure to use the same version on the client side and the server side.
+
+```xml
+<ItemGroup>
+   <PackageReference Include="ConsoLovers.Ipc.Client" Version="0.1.0" />
+   <PackageReference Include="Google.Protobuf" Version="3.21.6" />
+   <PackageReference Include="Grpc.Tools" Version="2.49.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+   </PackageReference>
+</ItemGroup>
+```
 
 ```C#
     var serverProcess = Process.GetProcessesByName("Server").FirstOrDefault();

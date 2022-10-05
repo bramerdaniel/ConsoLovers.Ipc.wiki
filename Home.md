@@ -1,6 +1,4 @@
-## Intro
-
-### How do server and client find each other
+## How can server and client find each other
 
 As IPC sockets use the file system to address an endpoint, you can specify the file the server and the clients share.
 On the server side this would look like this.

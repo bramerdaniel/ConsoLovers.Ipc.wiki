@@ -64,4 +64,4 @@ This will make it possible for connected clients to react corrextly
 
 Now all the clients will be able to count on the server. 
 
-[How to implement the client side](Client_setup)
+[How to implement the client side](Client-setup)

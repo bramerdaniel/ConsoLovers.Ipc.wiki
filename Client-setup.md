@@ -1,8 +1,5 @@
 ## How to setup the client side
 
-On the client side you need to create a client factory, 
-that is able to create the service clients you want to use.
-
 ### 1. Add the package reference
 
 Make sure to use the same version on the client side and the server side.
@@ -18,6 +15,23 @@ Make sure to use the same version on the client side and the server side.
 </ItemGroup>
 ```
 
+### 1. Implement the client service
+
+In order to use the ipc infrastructure, you need to create a client, that derives from `ConfigurableClient<T>`
+
+```C#
+internal class CounterClient : ConfigurableClient<MyCounterService.MyCounterServiceClient>
+{
+   public int Count()
+   {
+      return ServiceClient.Count(new CountRequest()).Value;
+   }
+}
+```
+
+
+On the client side you need to create a client factory, 
+that is able to create the service clients you want to use.
 ```C#
     var serverProcess = Process.GetProcessesByName("Server").FirstOrDefault();
     

@@ -15,9 +15,21 @@ Make sure to use the same version on the client side and the server side.
 </ItemGroup>
 ```
 
-### 1. Implement the client service
+### 2. Implement the client service
 
 In order to use the ipc infrastructure, you need to create a client, that derives from `ConfigurableClient<T>`
+
+```C#
+internal class CounterClient : ConfigurableClient<MyCounterService.MyCounterServiceClient>
+{
+   public int Count()
+   {
+      return ServiceClient.Count(new CountRequest()).Value;
+   }
+}
+```
+
+### 3. Create the client factory
 
 ```C#
 internal class CounterClient : ConfigurableClient<MyCounterService.MyCounterServiceClient>

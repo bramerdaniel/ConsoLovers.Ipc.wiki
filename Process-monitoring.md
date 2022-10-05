@@ -2,10 +2,10 @@
 This is how you set it up on the server side with the example of the ProcessMonitoring package
 
 ```C#
-      using var server = IpcServer.CreateServer()
-                            .ForCurrentProcess()
-                            .AddProcessMonitoring()
-                            .Start();
+   var server = IpcServer.CreateServer()
+      .ForCurrentProcess()
+      .AddProcessMonitoring()
+      .Start();
 ```
 
 When the server is up and running, you can get your added services from the servers

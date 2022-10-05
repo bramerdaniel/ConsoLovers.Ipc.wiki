@@ -1,3 +1,5 @@
+Here is some general information about how the ConsoLovers.Ipc packages work, and what to expect.
+
 ## How can server and client find each other
 
 As IPC sockets use the file system to address an endpoint, you can specify the file the server and the clients share.

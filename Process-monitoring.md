@@ -31,9 +31,6 @@ dependency injection container, and use them in your application logic.
 
 ## 2. Usage on client side
 
-On the client side you need to create a client factory, 
-that is able to create the service clients you want to use.
-
 ```C#
     var serverProcess = Process.GetProcessesByName("Server").FirstOrDefault();
     
@@ -43,8 +40,6 @@ that is able to create the service clients you want to use.
          .Build();
 ```
 
-Once created, the factory can create the required clients,
-that will give you the information provided by the server.
 
 ```C#
       var progressClient = clientFactory.CreateProgressClient();

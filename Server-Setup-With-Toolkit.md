@@ -9,7 +9,7 @@
       {
          await ConsoleApplication.WithArguments<ApplicationArgs>()
             .AddIpcServer()
-            .AddGrpcService(typeof(GreeterService))
+            .AddGrpcService(typeof(CounterService))
             .RunAsync();
       }
 ```

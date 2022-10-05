@@ -18,6 +18,8 @@ To make this more dynamic and allow more than one server, you can use the .Net p
 
 ```C#
 var server = IpcServer.CreateServer()
-         .WithSocketFile(() => @"C:\MySocketFile.txt")
+         .ForCurrentProcess()
          .Start();
 ```
+
+The code above will create a socket file in the temp directory with the file name <ProcessName>.<ProccessId>.uds

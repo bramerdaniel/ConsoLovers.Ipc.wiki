@@ -15,7 +15,7 @@ First you have to add the required package references in you project file.
 ### 2. Define the gRPC service in a proto file
 
 For simplicity we use a simple counter service with a single method.
-Every call by any client, will increase the counter value.
+
 
 ```proto
 service MyCounterService {
@@ -32,34 +32,36 @@ message CountResponse {
 
 ### 3. Implement the server side logic
 
-```C#
-private int currentValue = 0;
+In our implementation every call by any client will increase the counter value.
 
-public override Task<CountResponse> Count(CountRequest request, ServerCallContext context)
+```C#
+internal class CounterService : MyCounterService.MyCounterServiceBase
 {
-   currentValue++;
-   return Task.FromResult(new CountResponse{ Value= currentValue });
+  private int currentValue = 0;
+
+  public override Task<CountResponse> Count(CountRequest request, ServerCallContext context)
+  {
+     currentValue++;
+     return Task.FromResult(new CountResponse{ Value= currentValue });
+  }
 }
 ```
 
 ### 4. Configure and start the server
 
-Then you will have to find a place in your application to start the IpcServer.
+Then you will have to find a place in your application to configure and start the IpcServer like below.
 
 ```C#
       using var server = IpcServer.CreateServer()
                             .ForCurrentProcess()
-                            .AddGrpcService<MyCounterService>() // Configure server with required gRPC service
+                            .AddGrpcService<CounterService>() // Configure server with required gRPC service
                             .Start(); // start the server
 ```
 
 Make sure you dispose your server when you do not need it any longer. 
 This will make it possible for connected clients to react corrextly
 
-### 3. Handle the server side logic
 
-When the server is up and running, you can get your added services from the servers
-dependency injection container, and use them in your application logic.
+Now all the clients will be able to count on the server. 
 
-
-Now your application is reporting progress and returning the outcome to it's clients.
+[How to implement the client side](Client_setup)

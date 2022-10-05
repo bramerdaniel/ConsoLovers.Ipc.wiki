@@ -1,6 +1,6 @@
-# Intro
+# #Intro
 
-## How do server and client find each other
+### How do server and client find each other
 
 As IPC sockets use the file system to address an endpoint, you can specify the file the server and the clients share.
 On the server side this would look like this.
@@ -23,3 +23,14 @@ var server = IpcServer.CreateServer()
 ```
 
 The code above will create a socket file in the temp directory with the file name `<ProcessName>.<ProccessId>.uds`
+
+Now that the server is up the client only need to find the servers process (or start it if the usecase allows it),
+and create a client factory for the process.
+
+```C#
+      var serverProcess = Process.GetProcessesByName("MyServer").FirstOrDefault();
+
+      var clientFactory = IpcClient.CreateClientFactory()
+         .ForProcess(serverProcess)
+         .Build();
+```

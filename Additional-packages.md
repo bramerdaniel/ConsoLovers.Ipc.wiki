@@ -4,7 +4,7 @@ There are additional packages that cover the common scenarios
 
 The scenario is that you start/find a process and want to..
  - Get progress information
- - Get a return/exitCode & additional data (e.g. a result file path)
+ - Get a return/exitCode & (error) message &additional data (e.g. a result file path)
  - cancel the process 
  
 

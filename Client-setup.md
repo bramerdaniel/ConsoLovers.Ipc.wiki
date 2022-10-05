@@ -32,13 +32,15 @@ internal class CounterClient : ConfigurableClient<MyCounterService.MyCounterServ
 ### 3. Create the client factory
 
 ```C#
-internal class CounterClient : ConfigurableClient<MyCounterService.MyCounterServiceClient>
-{
-   public int Count()
+   public static async Task Main()
    {
-      return ServiceClient.Count(new CountRequest()).Value;
+      var clientFactory = IpcClient.CreateClientFactory()
+         .ForProcess(Process.GetProcessesByName("Server"))
+         .AddService(x => x.AddSingleton<CounterClient>())
+         .Build();
+      
+      var client = clientFactory.CreateClient<CounterClient>();
    }
-}
 ```
 
 

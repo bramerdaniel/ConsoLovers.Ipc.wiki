@@ -4,6 +4,8 @@
 </ItemGroup>
 ```
 
+This is how simple the setup looks using the ConsoLovers.Toolkit.Core and the ConsoLovers.Toolkit.Ipc.ServerExtension packages together.
+
 ```C#
 static async Task Main()
 {

@@ -59,8 +59,9 @@ Then you will have to find a place in your application to configure and start th
 ```
 
 Make sure you dispose your server when you do not need it any longer. 
-This will make it possible for connected clients to react corrextly
+This will make it possible for connected clients to react correctly.
 
+If you are also using the ConsoLovers.Toolkit.Core package, you can do it like [this](Server-Setup-With-Toolkit)
 
 Now all the clients will be able to count on the server. 
 

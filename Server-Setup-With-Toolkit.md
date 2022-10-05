@@ -16,4 +16,15 @@ static async Task Main()
 }
 ```
 
+Ofcourse you can also configure your server during the application setup. 
+
+```C#
+static async Task Main()
+{
+   await ConsoleApplication.WithArguments<ApplicationArgs>()
+      .AddIpcServer(server => server.ForName("CustomName"))
+      .RunAsync();
+}
+```
+
 

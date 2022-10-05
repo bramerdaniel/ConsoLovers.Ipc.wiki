@@ -34,3 +34,6 @@ and create a client factory for the process.
          .ForProcess(serverProcess)
          .Build();
 ```
+For more delails checkout the links for [seting up a server](Server-setup) or [seting up a client](Client-setup)
+
+

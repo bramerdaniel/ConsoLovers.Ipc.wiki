@@ -22,4 +22,4 @@ var server = IpcServer.CreateServer()
          .Start();
 ```
 
-The code above will create a socket file in the temp directory with the file name <ProcessName>.<ProccessId>.uds
+The code above will create a socket file in the temp directory with the file name `<ProcessName>.<ProccessId>.uds`

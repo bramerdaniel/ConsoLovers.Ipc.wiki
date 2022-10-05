@@ -1,5 +1,5 @@
 - **[[Home|Home]]**
-- **[[ConsoleApplication|ConsoleApplication]]**
+- **[[Setup the server|Server-setup]]**
    * [[ApplicationBuilder|ApplicationBuilder]]
    * [[Execution pipeline|Execution pipeline]]
 - **[[Dependency injection|Dependency Injection]]**

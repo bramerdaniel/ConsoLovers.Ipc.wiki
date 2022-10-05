@@ -5,13 +5,13 @@
 ```
 
 ```C#
-      static async Task Main()
-      {
-         await ConsoleApplication.WithArguments<ApplicationArgs>()
-            .AddIpcServer()
-            .AddGrpcService(typeof(CounterService))
-            .RunAsync();
-      }
+static async Task Main()
+{
+   await ConsoleApplication.WithArguments<ApplicationArgs>()
+      .AddIpcServer()
+      .AddGrpcService(typeof(CounterService))
+      .RunAsync();
+}
 ```
 
 

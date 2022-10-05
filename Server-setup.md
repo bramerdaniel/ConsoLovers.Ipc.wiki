@@ -19,8 +19,8 @@ Then you will have to find a place in your application to start the IpcServer.
 ```C#
       using var server = IpcServer.CreateServer()
                             .ForCurrentProcess()
-                            .AddGrpcService<MyGrpcService>()
-                            .Start();
+                            .AddGrpcService<MyGrpcService>() // Configure server with required gRPC service
+                            .Start(); // start the server
 ```
 
 ### 3. Handle the server side logic
